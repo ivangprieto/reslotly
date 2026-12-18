@@ -1,25 +1,75 @@
-HELP.md
+# =========================================================
+# .gitignore - TFG (Spring Boot + Maven + frontend)
+# =========================================================
+
+# ---------- Maven / compilación ----------
 target/
-.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
 
-### STS ###
+# ---------- Secretos y configuración local ----------
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+
+# ---------- Logs y temporales ----------
+logs/
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+
+# ---------- IntelliJ IDEA ----------
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+# ---------- VS Code ----------
+.vscode/*
+!.vscode/extensions.json
+.history/
+
+# ---------- Eclipse / Spring Tool Suite ----------
 .apt_generated
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
-.sts4-cache
+.sts4-cache/
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
+# ---------- NetBeans ----------
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -29,5 +79,27 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+# ---------- Frontend (si va en el mismo repo) ----------
+node_modules/
+frontend/dist/
+frontend/build/
+frontend/.angular/
+frontend/.next/
+frontend/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+
+# ---------- Docker (datos locales de la base de datos) ----------
+postgres-data/
+docker-data/
+volumes/
+
+# ---------- Sistema operativo ----------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
